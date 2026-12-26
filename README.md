@@ -83,8 +83,9 @@ Swift 6.4 or later, macOS 15, iOS 18 and Linux. The only dependency is
 
 ## Documentation
 
-The guides are in `Sources/XLSX/XLSX.docc`. Xcode shows them with Product > Build Documentation, and
-`sh Scripts/build-docc.sh` builds them without Xcode.
+The [website](https://thorfuchs.github.io/Swift-XLSX/) has the guides and the API reference of the newest release. Xcode
+shows the same pages with Product > Build Documentation. [Documentation/Site](Documentation/Site/README.md) explains how
+the website is built.
 
 ## Tests
 

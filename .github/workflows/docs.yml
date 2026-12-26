@@ -1,0 +1,82 @@
+name: Documentation
+# Builds and checks the documentation website (Documentation/Site/README.md).
+# Pull requests build it and keep it as an artifact. main publishes it if the code is that of the newest release.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.event_name == 'release' && 'release' || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  # GitHub Pages accepts deployments from main only, so a release starts a run there.
+  release:
+    name: Start for the release
+    if: github.event_name == 'release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run docs.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+
+  build:
+    name: Website
+    if: github.event_name != 'release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container:
+      image: swift@sha256:23d9b28ad97fb1cf1999edc3a0cb265ee915ed42299a9344e7173d5a6d2b05f4
+    outputs:
+      released: ${{ steps.site.outputs.released }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # The release tags decide what is published.
+      - run: apt-get update && apt-get install -y --no-install-recommends python3 zlib1g-dev
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - id: site
+        run: python3 Scripts/build-site.py
+      # DocC file names can contain colons, which the artifact upload refuses.
+      - if: github.event_name == 'pull_request'
+        run: tar -cf .build/site-preview.tar -C .build/site .
+      - if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: site-preview
+          path: .build/site-preview.tar
+          include-hidden-files: true
+          retention-days: 14
+      - if: github.event_name != 'pull_request' && steps.site.outputs.released == 'true'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        with:
+          path: .build/site
+
+  deploy:
+    name: Publish
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.build.outputs.released == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
