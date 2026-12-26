@@ -197,4 +197,95 @@ import Testing
         #expect(hours.iso8601(in: book.dateSystem) == "PT36H")
         #expect(try values(sheet, "B5 A6 B6") == [.empty, .text("plain bold end"), .text("line\nbreak _x000D_ \u{1}")])
     }
+
+    /// `Scripts/make-template.py` wrote the workbook, and both programs saved it again.
+    @Test(arguments: ["excel", "numbers"])
+    func excelAndNumbersKeepTheContent(name: String) throws {
+        let book = try XLSXReader().read(fixture(name))
+        #expect(book.dateSystem == .from1900)
+        let products = try #require(book.sheet(named: "Products"))
+        #expect(
+            try values(products, "A2 B3 B4 A10") == [
+                .text("0017"), .text("Ink, blue"), .text("Größe 北京 😀"), .text("after a gap"),
+            ])
+        #expect(try values(products, "C2 C4 C5") == [number("1.5"), number("0.1"), number("1234.56")])
+        #expect(try values(products, "E2 E3") == [.boolean(true), .boolean(false)])
+        #expect(try values(products, "F2") == [.formula(XLSXFormula(expression: "C2*2", cachedValue: number("3")))])
+        #expect(products.mergedRanges.map(\.description) == ["A8:C8"])
+
+        let sheet = try #require(book.sheet(named: "Values"))
+        let dates = try (values(products, "D2 D3 D4 D5") + values(sheet, "B2 B4 B5")).map { value -> String? in
+            guard case .date(let date) = value else { return nil }
+            return date.iso8601(in: book.dateSystem)
+        }
+        #expect(
+            dates == [
+                "2026-12-26", "1999-12-31", "2024-02-29", "1900-03-01", "2026-01-02T14:30:00", "PT36H", "2026-12-26",
+            ])
+        #expect(try values(sheet, "B9 B10 B11") == [number("17"), number("123456789012345"), number("-42")])
+        #expect(
+            try values(sheet, "B18 B19 B20 B21 B22 B23") == [
+                .text("first\nsecond"), .text("  text  "), .text("<b>&amp;</b>"), .text("_x0041_"),
+                .text("plain bold end"), .empty,
+            ])
+        #expect(
+            try values(sheet, "B13 B15") == [
+                .formula(XLSXFormula(expression: "\"a\"&\"b\"", cachedValue: .text("ab"))),
+                .formula(XLSXFormula(expression: "1=1", cachedValue: .boolean(true))),
+            ])
+        #expect(sheet.rows.first { $0.number == 25 }?.isHidden == true)
+    }
+
+    @Test func excelStoresBinaryRoundingAndErrors() throws {
+        let book = try XLSXReader().read(fixture("excel"))
+        #expect(book.sheets.map(\.name) == ["Products", "Values", "Hidden"])
+        #expect(book.sheets.map(\.visibility) == [.visible, .visible, .hidden])
+        let table = try #require(book.sheets[0].tables.first)
+        #expect(table.name == "tbl_products" && table.range.description == "A1:F5")
+        #expect(try values(book.sheets[0], "C3") == [number("68.400000000000006")])
+        #expect(
+            try values(book.sheets[1], "B6 B8") == [number("7.4999999999999997E-2"), number("1.2500000000000001E-5")])
+        guard case .number(let percent) = try values(book.sheets[1], "B6")[0] else {
+            Issue.record("B6 is a number")
+            return
+        }
+        #expect(percent.roundedTo15Digits() == XLSXNumber("7.5E-2"))
+        #expect(
+            try values(book.sheets[1], "B14 B16 B17") == [
+                .formula(XLSXFormula(expression: "\"\"", cachedValue: .text(""))),
+                .formula(XLSXFormula(expression: "1/0", cachedValue: .error("#DIV/0!"))),
+                .formula(XLSXFormula(expression: "NA()", cachedValue: .error("#N/A"))),
+            ])
+    }
+
+    /// Numbers changes the workbook when it exports it. The reader shows what is in the file.
+    @Test func numbersChangesSomeContent() throws {
+        let book = try XLSXReader().read(fixture("numbers"))
+        #expect(book.sheets.map(\.name) == ["Export Summary", "Products", "Values", "Hidden"])
+        #expect(book.sheets.allSatisfy { $0.visibility == .visible && $0.tables.isEmpty })
+        let sheet = book.sheets[2]
+        #expect(try values(book.sheets[1], "C3 G2") == [number("68.40000000000001"), .empty])
+        #expect(
+            try values(sheet, "B16 B17") == [
+                .formula(XLSXFormula(expression: "1/0", cachedValue: nil)), number("0"),
+            ])
+        guard case .date(let time) = try values(sheet, "B3")[0] else {
+            Issue.record("B3 is a date")
+            return
+        }
+        #expect(time.iso8601(in: book.dateSystem) == "1900-01-01T06:45:00")
+    }
+
+    /// Numbers writes ZIP64 records even for small files. The limits apply to them too.
+    @Test func limitsApplyToZIP64Entries() throws {
+        let bytes = try fixture("numbers")
+        for limits in [XLSXLimits(maxPartBytes: 1_000), XLSXLimits(maxTotalBytes: 10_000)] {
+            do throws(XLSXError) {
+                _ = try XLSXReader(limits: limits).read(bytes)
+                Issue.record("the workbook was read")
+            } catch {
+                #expect(error.code == .limitExceeded)
+            }
+        }
+    }
 }
