@@ -52,6 +52,9 @@ Workbooks with the same content can differ. The reader shows the difference and 
 | Booleans from LibreOffice | the formula `TRUE()` with the stored result `true` | Decide whether to accept stored results of formulas. |
 | Stored results | A result can be out of date or missing, for example in files from openpyxl | Check `cachedValue`. |
 | Time behind a date | `46382.5` with a date format | `iso8601(in:)` returns both, `2026-12-26T12:00:00`. |
+| Errors from Apple Numbers | `NA()` becomes the plain number `0`, and `1/0` has no stored result | The error is not in the file. Check such cells in Numbers. |
+| Times from Apple Numbers | `06:45` can be stored one day later, as `1.28125` | The reader reports `1900-01-01T06:45:00`. |
+| Sheets from Apple Numbers | An extra sheet `Export Summary`, no tables, hidden sheets become visible | Find sheets by name. |
 | Merged cells | Only the first cell of the range has a value | Check `mergedRanges`. |
 
 ## Not supported
@@ -82,7 +85,9 @@ Swift 6.4 or later, macOS 15, iOS 18 and Linux. The only dependency is
 ## Tests
 
 `swift test` needs no other program. The workbooks in `Tests/XLSXTests/Fixtures` were written by openpyxl, XlsxWriter and
-LibreOffice with `Scripts/make-fixtures.py`. Files saved by Microsoft Excel and Apple Numbers are still missing.
+LibreOffice with `Scripts/make-fixtures.py`. For `excel.xlsx` and `numbers.xlsx`, the output of `Scripts/make-template.py`
+was opened in Microsoft Excel and Apple Numbers on a Mac and saved again. `excel.xlsx` was packed again without the name
+of the user, the storage location and the document ID.
 
 ## License
 

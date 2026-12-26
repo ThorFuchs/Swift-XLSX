@@ -38,7 +38,9 @@ struct OPCPackage {
             maximumEntries: limits.maxEntries, maximumEntryBytes: UInt64(limits.maxPartBytes),
             maximumTotalBytes: UInt64(limits.maxTotalBytes), maximumRatio: UInt64(limits.maxCompressionRatio))
         do {
-            reader = try ZIPReader(data: Data(bytes), profile: ZIPReadProfile(limits: zipLimits).withDeflate())
+            // Apple Numbers writes ZIP64 records even for small files. The limits apply to them too.
+            let profile = ZIPReadProfile(limits: zipLimits, zip64: true).withDeflate()
+            reader = try ZIPReader(data: Data(bytes), profile: profile)
         } catch {
             throw Self.convert(error, part: nil)
         }
