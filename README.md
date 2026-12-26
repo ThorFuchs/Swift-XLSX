@@ -2,8 +2,7 @@
 
 **A strict reader for `.xlsx` workbooks that hands on what the file stores and never guesses.**
 
-Swift-XLSX reads the sheets of a workbook from memory into plain Swift values. It is in development and has no release
-yet, so the API can still change.
+Swift-XLSX reads the sheets of a workbook from memory into plain Swift values. The API can still change before 1.0.
 
 - **Exact numbers.** A number is the decimal text in the file. It never passes through `Double`.
 - **Dates are not numbers.** In a workbook a date is a number with a date format. The reader looks at the format and
@@ -76,11 +75,16 @@ times.
 ## Installation
 
 ```swift
-.package(url: "https://github.com/ThorFuchs/Swift-XLSX.git", branch: "main")
+.package(url: "https://github.com/ThorFuchs/Swift-XLSX.git", from: "0.1.0")
 ```
 
 Swift 6.4 or later, macOS 15, iOS 18 and Linux. The only dependency is
 [Swift-ZIP](https://github.com/ThorFuchs/Swift-ZIP), which uses the zlib of the system. On Linux install `zlib1g-dev`.
+
+## Documentation
+
+The guides are in `Sources/XLSX/XLSX.docc`. Xcode shows them with Product > Build Documentation, and
+`sh Scripts/build-docc.sh` builds them without Xcode.
 
 ## Tests
 

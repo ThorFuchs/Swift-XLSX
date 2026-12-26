@@ -51,3 +51,16 @@ jobs:
       - run: swift test
       - name: Build for iOS
         run: xcodebuild -scheme Swift-XLSX -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/ios" build -quiet
+
+  docs:
+    name: Documentation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    container:
+      image: swift@sha256:23d9b28ad97fb1cf1999edc3a0cb265ee915ed42299a9344e7173d5a6d2b05f4
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: apt-get update && apt-get install -y --no-install-recommends zlib1g-dev
+      - run: sh Scripts/build-docc.sh "$RUNNER_TEMP/XLSX.doccarchive"
