@@ -47,6 +47,7 @@ Workbooks with the same content can differ. The reader shows the difference and 
 | Case | In the file | What to do |
 |---|---|---|
 | Binary rounding | `68.4` can be stored as `68.400000000000006` or `68.40000000000001` | `number.roundedTo15Digits()`, only where you want it. It also changes whole numbers with more than 15 digits. |
+| Spellings that JSON refuses | `+1`, `.5`, `5.` and `007` are valid numbers in the file | `number.jsonText` has the same value as a JSON number. |
 | Leading zeros by format | `0017` can be the number `17` with the format `0000` | Store such IDs as text. The reader reports `17`. |
 | Booleans from LibreOffice | the formula `TRUE()` with the stored result `true` | Decide whether to accept stored results of formulas. |
 | Stored results | A result can be out of date or missing, for example in files from openpyxl | Check `cachedValue`. |

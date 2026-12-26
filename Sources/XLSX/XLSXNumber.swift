@@ -7,15 +7,30 @@
 /// stored as `68.400000000000006`. ``roundedTo15Digits()`` undoes that where the caller asks for it.
 public struct XLSXNumber: Sendable, Hashable, CustomStringConvertible {
     /// The stored text, such as `1.50`, `-3` or `1E-5`.
+    ///
+    /// The format also allows spellings that JSON and other formats refuse: `+1`, `.5`, `5.` and `007`. They are kept.
+    /// ``jsonText`` has none of them.
     public let text: String
 
-    /// Nil unless `text` is a decimal number with an optional exponent.
+    /// Nil unless `text` is a decimal number with an optional sign and exponent. Digits are needed on at least one side
+    /// of the point, so `.5` and `5.` are numbers. White space, `NaN` and `INF` are not.
     public init?(_ text: String) {
         guard Decimal(text) != nil else { return nil }
         self.text = text
     }
 
     public var description: String { text }
+
+    /// The same value, spelled as a JSON number: `+1` becomes `1`, `.5` becomes `0.5`, `5.` becomes `5` and `007`
+    /// becomes `7`. All other digits stay, also the zeros in `1.50`, and so does the exponent.
+    public var jsonText: String {
+        guard var decimal = Decimal(text) else { return text }
+        while decimal.pointIndex > 1, decimal.digits.first == 0 {
+            decimal.digits.removeFirst()
+            decimal.pointIndex -= 1
+        }
+        return decimal.text
+    }
 
     /// The number with at most 15 significant digits, rounded half away from zero.
     ///
