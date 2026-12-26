@@ -10,7 +10,7 @@ let package = Package(
         .library(name: "XLSX", targets: ["XLSX"])
     ],
     dependencies: [
-        .package(url: "https://github.com/ThorFuchs/Swift-ZIP.git", .upToNextMinor(from: "0.1.0"))
+        .package(url: "https://github.com/ThorFuchs/Swift-ZIP.git", from: "0.1.0")
     ],
     targets: [
         .target(
