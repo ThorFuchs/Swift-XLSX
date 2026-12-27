@@ -1,34 +1,34 @@
 /* SPDX-License-Identifier: Apache-2.0
    Swift XLSX documentation site. Adapted from Documentation/Site/site.css of Swift Content Collections (Apache-2.0). */
 :root {
-  --ink: #16211e;
-  --muted: #4c5f59;
-  --accent: #0b6652;
-  --accent-strong: #074a3b;
-  --accent-soft: #d6eee6;
-  --wash: #f5faf8;
+  --ink: #251c17;
+  --muted: #66574d;
+  --accent: #5e4a3c;
+  --accent-strong: #4d3a2d;
+  --accent-soft: #f0e6de;
+  --wash: #fcf8f5;
   --surface: #ffffff;
-  --line: #cbdfd8;
-  --code-bg: #eaf4f0;
+  --line: #e6d6cb;
+  --code-bg: #f6f0eb;
   --warn-bg: #fff4d6;
   --warn-ink: #5c4300;
   --radius: 14px;
-  --shadow: 0 1px 2px rgba(28, 33, 24, .06), 0 8px 24px rgba(11, 102, 82, .09);
+  --shadow: 0 1px 2px rgba(28, 33, 24, .06), 0 8px 24px rgba(94, 74, 60, .09);
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", "IBM Plex Sans", Inter, system-ui, sans-serif;
   --mono: ui-monospace, "SF Mono", "IBM Plex Mono", Menlo, Consolas, monospace;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --ink: #e6f1ed;
-    --muted: #a5bab3;
-    --accent: #6fd3b8;
-    --accent-strong: #9ce8d2;
-    --accent-soft: #173a31;
-    --wash: #101a17;
-    --surface: #172420;
-    --line: #2c433c;
-    --code-bg: #0b1311;
+    --ink: #f5ece6;
+    --muted: #c2b1a5;
+    --accent: #e3c9b5;
+    --accent-strong: #e9d1c0;
+    --accent-soft: #412e21;
+    --wash: #1d1611;
+    --surface: #281f18;
+    --line: #4a392e;
+    --code-bg: #16100c;
     --warn-bg: #3b3218;
     --warn-ink: #f6e2a6;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
