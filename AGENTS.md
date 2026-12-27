@@ -10,5 +10,6 @@ A strict reader for `.xlsx` workbooks. README.md describes the behavior; update 
 - The only dependency is Swift-ZIP. Mapping rows to records belongs to the packages that use this one.
 - Test data is invented. `Scripts/make-fixtures.py` writes the fixtures, except `excel.xlsx` and
   `numbers.xlsx`, which the programs saved. Remove names, paths and document IDs before you add such a file.
-- Before a commit: `swift test`, `swift test -c release -Xswiftc -enable-testing` and `swift format lint --strict --recursive Sources Tests Package.swift`.
+- Before a commit: `swift test`, `swift test -c release -Xswiftc -enable-testing` and `swift format lint --strict --recursive Sources Tests Examples Package.swift`.
+- `python3 Scripts/build-site.py` builds and checks the website. Its results come from `Examples`, never typed in by hand.
 - Do not tag or publish without the owner's approval.

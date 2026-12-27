@@ -1,0 +1,151 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0
+     Rendered by Scripts/build-site.py; see Documentation/Site/README.md. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swift XLSX: a strict reader for .xlsx workbooks</title>
+<meta name="description" content="Read .xlsx workbooks in Swift exactly as they are stored. Exact numbers, dates as a case of their own, and an error instead of a guess.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Swift XLSX">
+<meta property="og:description" content="A strict reader for .xlsx workbooks that hands on what the file stores and never guesses.">
+<link rel="canonical" href="https://thorfuchs.github.io/Swift-XLSX/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="./" aria-label="Swift XLSX, home">
+      <img src="favicon.svg" width="32" height="32" alt="">
+      <span class="brand-name">Swift <span>XLSX</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Site">
+      <a href="#get-started">Get started</a>
+      <a href="#programs">Excel and Numbers</a>
+      <a href="#documentation">Documentation</a>
+      <a href="{{repo_url}}">GitHub</a>
+    </nav>
+  </div>
+</header>
+{{banner}}
+<main id="main">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Swift 6.4 · macOS, iOS and Linux</p>
+      <h1 id="hero-title">Read workbooks as they are stored.</h1>
+      <p class="lead">Swift XLSX turns the sheets of an <code>.xlsx</code> file into plain Swift values. Numbers keep every digit, dates are dates, and what the reader does not understand is an error with the sheet and the cell.</p>
+      <p class="actions">
+        <a class="button primary" href="#get-started">Get started</a>
+        <a class="button" href="documentation/xlsx/">Documentation</a>
+      </p>
+      <dl class="release-facts" aria-label="Documented source">
+        <div><dt>Version</dt><dd>{{version_link}}</dd></div>
+        <div><dt>Commit</dt><dd><a href="{{repo_url}}/tree/{{sha}}"><code>{{sha_short}}</code></a></dd></div>
+        <div><dt>Licence</dt><dd><a href="{{repo_url}}/blob/{{sha}}/LICENSE">Apache 2.0</a></dd></div>
+      </dl>
+    </div>
+    <figure class="hero-art">
+      <svg viewBox="0 0 560 330" role="img" aria-label="Four cells of a sheet become four Swift values: a text, a number, a date and a formula with its stored result.">
+        <g class="a-grid">
+          <rect class="head" x="16" y="20" width="44" height="36"/><rect class="head" x="60" y="20" width="150" height="36"/><text x="128" y="43">A</text>
+          <rect class="head" x="16" y="56" width="44" height="52"/><rect x="60" y="56" width="150" height="52"/><text x="33" y="87">1</text><text x="76" y="87">0017</text>
+          <rect class="head" x="16" y="108" width="44" height="52"/><rect x="60" y="108" width="150" height="52"/><text x="33" y="139">2</text><text x="76" y="139">1.50 €</text>
+          <rect class="head" x="16" y="160" width="44" height="52"/><rect x="60" y="160" width="150" height="52"/><text x="33" y="191">3</text><text x="76" y="191">26.12.2026</text>
+          <rect class="head" x="16" y="212" width="44" height="52"/><rect x="60" y="212" width="150" height="52"/><text x="33" y="243">4</text><text x="76" y="243">=A2*2</text>
+        </g>
+        <path class="a-line" d="M210 82H284M210 134H284M210 186H284M210 238H284"/>
+        <g class="a-value">
+          <rect x="284" y="60" width="260" height="44" rx="9"/><text class="kind" x="300" y="87">text</text><text x="372" y="87">0017</text>
+          <rect x="284" y="112" width="260" height="44" rx="9"/><text class="kind" x="300" y="139">number</text><text x="372" y="139">1.5</text>
+          <rect x="284" y="164" width="260" height="44" rx="9"/><text class="kind" x="300" y="191">date</text><text x="372" y="191">2026-12-26</text>
+          <rect x="284" y="216" width="260" height="44" rx="9"/><text class="kind" x="300" y="243">formula</text><text x="372" y="243">A2*2, stored 3</text>
+        </g>
+        <g class="a-label"><text x="16" y="300">Sheet</text><text x="284" y="300">Swift values</text></g>
+      </svg>
+    </figure>
+  </div>
+</section>
+
+<section id="get-started" class="band alt" aria-labelledby="get-started-title">
+  <div class="wrap">
+    <h2 id="get-started-title">Read your first workbook</h2>
+    <p class="section-lead">This program was compiled and run when this page was built. The workbook was saved by Microsoft Excel.</p>
+    <div class="steps">
+      <div>
+        <h3>1. Add the package</h3>
+        {{code|package|Package dependency|.package(url: "{{repo_url}}.git", from: "{{version}}")}}
+        {{code|product|Target dependency|.product(name: "XLSX", package: "Swift-XLSX")}}
+        <p class="note">On Linux, install <code>zlib1g-dev</code>. The only dependency is <a href="https://github.com/ThorFuchs/Swift-ZIP">Swift-ZIP</a>.</p>
+      </div>
+      <div>
+        <h3>2. Read the cells</h3>
+        {{file|program|main.swift|Examples/Sources/Products/main.swift}}
+        <p class="links"><a href="documentation/xlsx/gettingstarted/">Getting started</a> · <a href="documentation/xlsx/cellvalues/">Cell values</a></p>
+      </div>
+      <div>
+        <h3>3. See what is in it</h3>
+        {{output|products|Output|Products}}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="programs" class="band" aria-labelledby="programs-title">
+  <div class="wrap">
+    <h2 id="programs-title">One workbook, two programs</h2>
+    <p class="section-lead">The same workbook was opened in Microsoft Excel and in Apple Numbers and saved again. This is what the reader finds in the two files. Marked cells differ from each other.</p>
+    <div class="panel compare" tabindex="0" role="region" aria-label="Comparison of the two files">{{compare}}</div>
+    <p class="note">Numbers changes some content when it exports, and the original is then no longer in the file. No reader can bring it back, so this one shows you what is there. <a href="documentation/xlsx/whatprogramsstore/">What programs store</a> has more cases, also from LibreOffice and openpyxl.</p>
+    <div class="pair">
+      <div>
+        <h3>Nothing is silent</h3>
+        <ul class="checks">
+          <li>Numbers never pass through <code>Double</code>.</li>
+          <li>Missing, blank and empty cells stay different things.</li>
+          <li>Formulas keep their text and their stored result. None is calculated.</li>
+          <li>A workbook is read completely or refused.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Made for files you did not write</h3>
+        <ul class="checks">
+          <li>Size, unpacking, rows, cells and texts have limits that you can set.</li>
+          <li>Macros never run, and links to other files are never followed.</li>
+          <li>Errors name the sheet and the cell, but never contain a cell's value.</li>
+          <li>A read stops when its task is cancelled.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Swift XLSX only reads. It does not write workbooks, and it does not offer styles, comments or images.</p>
+  </div>
+</section>
+
+<section id="documentation" class="band alt" aria-labelledby="documentation-title">
+  <div class="wrap">
+    <h2 id="documentation-title">Documentation</h2>
+    <p class="section-lead">Guides and the complete API reference for {{version_text}}.</p>
+    <ul class="modules">
+      <li><a class="name" href="documentation/xlsx/gettingstarted/">Getting started</a><p>Add the package, read cells and turn a table into records.</p></li>
+      <li><a class="name" href="documentation/xlsx/cellvalues/">Cell values</a><p>Numbers, dates, formulas, errors and empty cells.</p></li>
+      <li><a class="name" href="documentation/xlsx/whatprogramsstore/">What programs store</a><p>Where Excel, Numbers, LibreOffice and openpyxl differ.</p></li>
+      <li><a class="name" href="documentation/xlsx/limitsanderrors/">Limits and errors</a><p>Bounds for unknown files, and every error code.</p></li>
+      <li><a class="name" href="documentation/xlsx/">API reference</a><p>Every type of the module <code>XLSX</code>.</p><p class="more"><a href="documentation/xlsx/xlsxreader/">XLSXReader</a> · <a href="documentation/xlsx/xlsxworkbook/">XLSXWorkbook</a> · <a href="documentation/xlsx/xlsxvalue/">XLSXValue</a> · <a href="documentation/xlsx/xlsxlimits/">XLSXLimits</a></p></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <p>Built from <a href="{{repo_url}}/tree/{{sha}}"><code>{{sha_short}}</code></a></p>
+    <p><a href="{{repo_url}}">GitHub</a> · <a href="{{repo_url}}/issues">Issues</a> · <a href="{{repo_url}}/blob/{{sha}}/CHANGELOG.md">Changelog</a> · <a href="{{repo_url}}/blob/{{sha}}/LICENSE">Apache 2.0</a></p>
+  </div>
+</footer>
+</body>
+</html>

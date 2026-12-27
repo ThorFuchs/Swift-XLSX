@@ -19,7 +19,10 @@ set -- convert Sources/XLSX/XLSX.docc --additional-symbol-graph-dir "$symbols" \
   --fallback-display-name XLSX --fallback-bundle-identifier io.github.thorfuchs.swift-xlsx \
   --fallback-bundle-version 0.1.0 --output-path "$output" --warnings-as-errors
 if [ -n "$base" ]; then
-  set -- "$@" --transform-for-static-hosting --hosting-base-path "$base"
+  # Symbol pages link to their declaration on GitHub.
+  source="https://github.com/ThorFuchs/Swift-XLSX/blob/$(git rev-parse HEAD)"
+  set -- "$@" --transform-for-static-hosting --hosting-base-path "$base" \
+    --source-service github --source-service-base-url "$source" --checkout-path "$root"
 fi
 if command -v docc >/dev/null 2>&1; then docc "$@"; else xcrun docc "$@"; fi
 printf 'Documentation: %s\n' "$output"
