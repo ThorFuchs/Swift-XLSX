@@ -2,15 +2,15 @@
   "meta": {},
   "theme": {
     "color": {
-      "documentation-intro-fill": {"light": "#d6eee6", "dark": "#173a31"},
-      "documentation-intro-accent": {"light": "#0b6652", "dark": "#6fd3b8"},
-      "documentation-intro-title": {"light": "#16211e", "dark": "#e6f1ed"},
-      "documentation-intro-eyebrow": {"light": "#4c5f59", "dark": "#a5bab3"},
-      "documentation-intro-figure": {"light": "#16211e", "dark": "#e6f1ed"},
-      "link": {"light": "#0b6652", "dark": "#6fd3b8"},
-      "nav-link-color": {"light": "#0b6652", "dark": "#6fd3b8"},
-      "nav-dark-link-color": "#6fd3b8",
-      "fill-light-blue-secondary": {"light": "#d6eee6", "dark": "#173a31"}
+      "documentation-intro-fill": {"light": "#f0e6de", "dark": "#412e21"},
+      "documentation-intro-accent": {"light": "#5e4a3c", "dark": "#e3c9b5"},
+      "documentation-intro-title": {"light": "#251c17", "dark": "#f5ece6"},
+      "documentation-intro-eyebrow": {"light": "#66574d", "dark": "#c2b1a5"},
+      "documentation-intro-figure": {"light": "#251c17", "dark": "#f5ece6"},
+      "link": {"light": "#5e4a3c", "dark": "#e3c9b5"},
+      "nav-link-color": {"light": "#5e4a3c", "dark": "#e3c9b5"},
+      "nav-dark-link-color": "#e3c9b5",
+      "fill-light-blue-secondary": {"light": "#f0e6de", "dark": "#412e21"}
     }
   },
   "features": {"docs": {"quickNavigation": {"enable": true}}}
